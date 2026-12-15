@@ -1,0 +1,49 @@
+SIZE = 10
+EMPTY, DELETED = None, "DELETED"
+table = [EMPTY] * SIZE
+
+def insert(key):
+    start = key % SIZE
+
+    for step in range(SIZE):
+        i = (start + step) % SIZE
+
+        if table[i] is EMPTY or table[i] == DELETED:
+            table[i] = key
+            print("Inserted at", i)
+            return
+
+        if table[i] == key:
+            print("Already exists")
+            return
+
+    print("Hash table full")
+
+
+def search(key):
+    start = key % SIZE
+
+    for step in range(SIZE):
+        i = (start + step) % SIZE
+
+        if table[i] is EMPTY:
+            break
+
+        if table[i] == key:
+            print("Found at", i)
+            return i
+
+    print("Not found")
+    return -1
+
+
+def delete(key):
+    i = search(key)
+
+    if i != -1:
+        table[i] = DELETED
+
+
+def display():
+    for i, value in enumerate(table):
+        print(i, ":", value if value is not None else "EMPTY")
