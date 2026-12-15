@@ -1,0 +1,43 @@
+def prim_mst(graph, start=0):
+    n = len(graph)
+    selected = [False] * n
+    selected[start] = True
+    edges, total = [], 0
+
+    for _ in range(n-1):
+        best = float("inf")
+        u_best = v_best = -1
+
+        for u in range(n):
+            if selected[u]:
+                for v in range(n):
+                    w = graph[u][v]
+
+                    if not selected[v] and 0 < w < best:
+                        best, u_best, v_best = w, u, v
+
+        if v_best == -1:
+            raise ValueError("Graph disconnected")
+
+        selected[v_best] = True
+        edges.append((u_best, v_best, best))
+        total += best
+
+    return edges, total
+
+
+graph = [
+    [0,10,0,0,0,0],
+    [10,0,0,5,0,0],
+    [0,0,0,0,6,0],
+    [0,5,0,0,8,9],
+    [0,0,6,8,0,0],
+    [0,0,0,9,0,0]
+]
+
+edges, total = prim_mst(graph)
+
+for edge in edges:
+    print(edge)
+
+print("Minimum total:", total, "minutes")
