@@ -1,0 +1,31 @@
+
+def selection_sort(a):
+    for i in range(len(a)-1):
+        min_i = i
+        for j in range(i+1, len(a)):
+            if a[j] < a[min_i]:
+                min_i = j
+        a[i], a[min_i] = a[min_i], a[i]
+
+
+def bubble_sort(a):
+    for i in range(len(a)-1):
+        swapped = False
+        for j in range(len(a)-i-1):
+            if a[j] > a[j+1]:
+                a[j], a[j+1] = a[j+1], a[j]
+                swapped = True
+        if not swapped:
+            break
+
+
+s = [50000,22000,10000,45000,55000,28000,12000,80000,5000]
+
+a, b = s.copy(), s.copy()
+
+selection_sort(a)
+bubble_sort(b)
+
+print("Selection:", *a)
+print("Bubble:", *b)
+print("Top five:", *b[-5:][::-1])
