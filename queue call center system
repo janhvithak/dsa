@@ -1,0 +1,30 @@
+from collections import deque
+
+call_queue = deque()
+
+while True:
+    print("1.Add 2.Answer 3.View 4.Empty? 5.Exit")
+    choice = input("Choice: ")
+
+    if choice == "1":
+        cid = input("Customer ID: ")
+        minutes = int(input("Call time: "))
+        call_queue.append((cid, minutes))
+
+    elif choice == "2":
+        if call_queue:
+            print("Answering:", call_queue.popleft())
+        else:
+            print("Queue is empty")
+
+    elif choice == "3":
+        print(list(call_queue) if call_queue else "Queue empty")
+
+    elif choice == "4":
+        print("Queue is empty" if not call_queue else "Queue is not empty")
+
+    elif choice == "5":
+        break
+
+    else:
+        print("Invalid choice")
