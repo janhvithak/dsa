@@ -1,0 +1,40 @@
+SIZE = 10
+table = [[] for _ in range(SIZE)]
+
+def insert(key, value):
+    bucket = table[key % SIZE]
+
+    for i, (k, v) in enumerate(bucket):
+        if k == key:
+            bucket[i] = (key, value)
+            print("Updated")
+            return
+
+    bucket.append((key, value))
+    print("Inserted")
+
+
+def search(key):
+    for k, value in table[key % SIZE]:
+        if k == key:
+            print("Found:", value)
+            return
+
+    print("Key not found")
+
+
+def delete(key):
+    bucket = table[key % SIZE]
+
+    for item in bucket:
+        if item[0] == key:
+            bucket.remove(item)
+            print("Deleted")
+            return
+
+    print("Key not found")
+
+
+def display():
+    for i, bucket in enumerate(table):
+        print(i, "-->", bucket if bucket else "NULL")
