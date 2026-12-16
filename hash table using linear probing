@@ -47,3 +47,21 @@ def delete(key):
 def display():
     for i, value in enumerate(table):
         print(i, ":", value if value is not None else "EMPTY")
+# Main program
+insert(10)
+insert(20)
+insert(30)
+insert(15)
+
+print("\nHash Table:")
+display()
+
+print("\nSearching:")
+search(20)
+search(40)
+
+print("\nDeleting:")
+delete(20)
+
+print("\nUpdated Hash Table:")
+display()
