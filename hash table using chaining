@@ -38,3 +38,19 @@ def delete(key):
 def display():
     for i, bucket in enumerate(table):
         print(i, "-->", bucket if bucket else "NULL")
+if bucket else "Null")
+
+#Main program 
+insert(10, "A")
+insert(20, "B")
+insert(15, "C")
+insert(25, "D")
+
+display()
+
+search(15)
+search(30)
+
+delete(20)
+
+display()
